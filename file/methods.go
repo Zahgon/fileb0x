@@ -1,3 +1,4 @@
+//go:build !windows
 // +build !windows
 
 package file
@@ -6,13 +7,4 @@ package file
 // info required to load files directly
 // from the hard drive when using prefix
 // and base while debug mode is activaTed
-func (f *File) GetRemap() string {
-	if f.Base == "" && f.Prefix == "" {
-		return ""
-	}
-
-	return `"` + f.Path + `": {
-		"prefix": "` + f.Prefix + `",
-		"base": "` + f.Base + `",
-	},`
-}
+func (f *File) GetRemap() string { _ = "STUB: not implemented"; return "" }

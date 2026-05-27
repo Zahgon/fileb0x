@@ -1,8 +1,6 @@
 package config
 
 import (
-	"strings"
-
 	"github.com/UnnoTed/fileb0x/compression"
 	"github.com/UnnoTed/fileb0x/custom"
 	"github.com/UnnoTed/fileb0x/updater"
@@ -32,44 +30,18 @@ type Config struct {
 
 // Defaults set the default value for some variables
 func (cfg *Config) Defaults() error {
+	_ = "STUB: not implemented"
 	// default destination
-	if cfg.Dest == "" {
-		cfg.Dest = "/"
-	}
-
-	// insert "/" at end of dest when it's not found
-	if !strings.HasSuffix(cfg.Dest, "/") {
-		cfg.Dest += "/"
-	}
-
-	// default file name
-	if cfg.Output == "" {
-		cfg.Output = "b0x.go"
-	}
-
-	// inserts .go at the end of file name
-	if !strings.HasSuffix(cfg.Output, ".go") {
-		cfg.Output += ".go"
-	}
-
-	// inserts an A before the output file's name so it can
-	// run init() before b0xfile's
-	if !cfg.NoPrefix && !strings.HasPrefix(cfg.Output, "a") {
-		cfg.Output = "a" + cfg.Output
-	}
-
-	// default package
-	if cfg.Pkg == "" {
-		cfg.Pkg = "main"
-	}
-
-	if cfg.Compression == nil {
-		cfg.Compression = &compression.Options{
-			Compress: false,
-			Method:   "DefaultCompression",
-			Keep:     false,
-		}
-	}
-
 	return nil
 }
+
+// insert "/" at end of dest when it's not found
+
+// default file name
+
+// inserts .go at the end of file name
+
+// inserts an A before the output file's name so it can
+// run init() before b0xfile's
+
+// default package

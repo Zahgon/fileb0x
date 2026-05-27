@@ -15,7 +15,4 @@ type File struct {
 }
 
 // NewFile creates a new File
-func NewFile() *File {
-	f := new(File)
-	return f
-}
+func NewFile() *File { _ = "STUB: not implemented"; return nil }

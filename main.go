@@ -1,11 +1,7 @@
 package main
 
 import (
-	"bufio"
-	"bytes"
-	"crypto/md5"
 	"flag"
-	"fmt"
 	"go/format"
 	"io/ioutil"
 	"log"
@@ -343,41 +339,10 @@ func main() {
 }
 
 func getModification(path string, start []byte, end []byte) (string, error) {
-	file, err := os.Open(path)
-	if err != nil {
-		return "", err
-	}
-	defer file.Close()
-
-	reader := bufio.NewReader(file)
-	var data []byte
-	for {
-		line, _, err := reader.ReadLine()
-		if err != nil {
-			return "", err
-		}
-
-		if !bytes.HasPrefix(line, start) || !bytes.HasSuffix(line, end) {
-			continue
-		}
-
-		data = line
-		break
-	}
-
-	hash := bytes.TrimPrefix(data, start)
-	hash = bytes.TrimSuffix(hash, end)
-
-	return string(hash), nil
+	_ = "STUB: not implemented"
+	return "", nil
 }
 
-func fileExists(filename string) bool {
-	_, err := os.Stat(filename)
-	return err == nil
-}
+func fileExists(filename string) bool { _ = "STUB: not implemented"; return false }
 
-func stringMD5Hex(data string) string {
-	hash := md5.New()
-	hash.Write([]byte(data))
-	return fmt.Sprintf("%x", hash.Sum(nil))
-}
+func stringMD5Hex(data string) string { _ = "STUB: not implemented"; return "" }
